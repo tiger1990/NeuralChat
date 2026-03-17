@@ -3,6 +3,9 @@
 AI chat interface for the browser. Connects to OpenAI GPT models via a local backend with a modern sidebar layout, real-time responses, and response timing metrics.
 
 
+<img width="1418" height="823" alt="Screenshot 2026-03-17 at 11 17 16 PM" src="https://github.com/user-attachments/assets/e2f77d9e-d442-462f-a3c7-a03eaf939ba3" />
+
+
 ## Features
 
 - **Multi-model support** — switch between GPT-4o mini, GPT-4o, and GPT-4.1

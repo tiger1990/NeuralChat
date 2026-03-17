@@ -60,6 +60,7 @@ neural-chat/
 3. **Set your OpenAI API key**
    ```bash
    export OPENAI_API_KEY=your_api_key_here
+   or Replace your_api_key_here in .env
    ```
 
 4. **Run the server**

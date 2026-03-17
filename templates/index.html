@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Ambient background -->
+        <div class="ambient-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Neural</span>
+                </div>
+            </div>
+
+            <div class="sidebar-body">
+                <button id="newChatBtn" class="new-chat-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    New conversation
+                </button>
+
+                <div class="sidebar-section-label">Recent</div>
+                <div class="recent-chats">
+                    <div class="recent-item active">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>What is AI?</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="model-pill">
+                    <div class="model-status-dot"></div>
+                    <span id="sidebarModelName">gpt-4o-mini</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="topbar-center">
+                    <div class="model-selector-wrapper">
+                        <select id="modelSelect" class="model-select">
+                            <option value="gpt-4o-mini">GPT-4o mini</option>
+                            <option value="gpt-4o">GPT-4o</option>
+                            <option value="gpt-4.1">GPT-4.1</option>
+                        </select>
+                        <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <button id="clearBtn" class="topbar-action-btn" style="display:none;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                    </svg>
+                    <span>Clear</span>
+                </button>
+            </div>
+
+            <!-- Messages -->
+            <div class="messages-area" id="messagesArea">
+                <!-- Welcome -->
+                <div id="welcomeScreen" class="welcome-screen">
+                    <div class="welcome-inner">
+                        <div class="welcome-badge">AI Assistant</div>
+                        <h1 class="welcome-heading">What can I<br><em>help you with?</em></h1>
+                        <p class="welcome-sub">Ask anything — from quick facts to deep analysis.<br>I'm here to think alongside you.</p>
+                        <div class="welcome-chips">
+                            <button class="chip" onclick="useChip(this)">Explain quantum computing</button>
+                            <button class="chip" onclick="useChip(this)">Write a cover letter</button>
+                            <button class="chip" onclick="useChip(this)">Debug my code</button>
+                            <button class="chip" onclick="useChip(this)">Summarize a topic</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Container -->
+                <div id="messagesContainer"></div>
+
+                <!-- Loading -->
+                <div id="loadingIndicator" class="loading-indicator" style="display:none;">
+                    <div class="ai-avatar-sm">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="typing-bubble">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+                <div id="messagesEnd"></div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-zone">
+                <div class="input-card">
+                    <form id="chatForm">
+                        <div class="textarea-row">
+                            <textarea
+                                id="messageInput"
+                                class="message-textarea"
+                                placeholder="Message Neural..."
+                                rows="1"
+                            ></textarea>
+                        </div>
+                        <div class="input-footer">
+                            <div class="input-hint">
+                                <kbd>↵</kbd> send &nbsp;·&nbsp; <kbd>⇧↵</kbd> new line
+                            </div>
+                            <button type="submit" id="sendButton" class="send-btn" disabled>
+                                <svg id="sendIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22,2 15,22 11,13 2,9 22,2" fill="currentColor" stroke="none"></polygon>
+                                </svg>
+                                <div id="loadingSpinner" style="display:none;" class="btn-spinner">
+                                    <div class="spinner-ring"></div>
+                                </div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <p class="disclaimer">AI can make mistakes. Verify important information.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
